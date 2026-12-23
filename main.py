@@ -287,18 +287,22 @@ def draw_head():
     # Brow spots, the classic Shiba markings.
     ellipse(322, 286, 42, 20, FUR_CREAM)
     ellipse(508, 280, 42, 20, FUR_CREAM)
-    # Calm, level brows: concentration, not panic.
-    line(276, 312, 362, 328, 14, FUR_DARK)
-    line(552, 306, 466, 324, 14, FUR_DARK)
-    # Eyes with visible whites so the gaze reads clearly: both
-    # pupils are shifted down-right, locked on the cup below.
+    # Brows pulled down toward the middle: a slight frown of
+    # concentration over the pour, not a look at the viewer.
+    line(274, 304, 364, 332, 15, FUR_DARK)
+    line(554, 298, 464, 330, 15, FUR_DARK)
+    # Eyes locked down-right on the cup: pupils pushed well into
+    # the lower-right of each eye, upper lids lowered over the
+    # whites so the half-squint of focus reads at thumbnail size.
     for ex, ey in [(326, 356), (502, 350)]:
         ellipse(ex, ey, 31, 35, (255, 250, 240))
-        ellipse(ex + 10, ey + 9, 20, 24, (96, 54, 30))
-        ellipse(ex + 12, ey + 11, 12, 15, INK)
-        ellipse(ex + 17, ey + 2, 6, 8, (255, 255, 255))
-        ellipse(ex + 5, ey + 19, 4, 5, (255, 255, 255), 210)
-        arc(ex, ey - 3, 34, 37, 190, 350, 10, INK)
+        ellipse(ex + 16, ey + 15, 19, 22, (96, 54, 30))
+        ellipse(ex + 18, ey + 17, 11, 14, INK)
+        ellipse(ex + 23, ey + 8, 5, 7, (255, 255, 255))
+        ellipse(ex + 12, ey + 24, 4, 5, (255, 255, 255), 210)
+        # Lowered upper eyelid in fur colour, then its dark edge.
+        ellipse(ex, ey - 30, 33, 17, FUR)
+        arc(ex, ey - 6, 33, 34, 195, 345, 11, INK)
     # Nose and a small closed mouth, just a tongue tip peeking out.
     ellipse(556, 442, 40, 29, INK)
     ellipse(542, 432, 15, 9, (120, 104, 96))
@@ -349,14 +353,15 @@ def draw_left_arm():
     # itself flat on the counter with its pads facing the viewer:
     # four toe pads in an arc over one big pad.
     line(228, 700, 218, 738, 46, FUR_CREAM)
-    ellipse(216, 752, 58, 30, FUR_DARK)
-    ellipse(216, 748, 56, 29, FUR)
-    ellipse(210, 740, 42, 19, FUR_LIGHT)
-    for tx, ty in [(176, 736), (202, 728), (230, 728), (254, 736)]:
-        ellipse(tx, ty, 12, 14, FUR_CREAM)
-    ellipse(216, 760, 25, 14, FUR_CREAM)
+    # No orange disc under this paw: it lies flat straight on the
+    # wooden counter, only a soft shadow beneath the cream pads
+    # that face the viewer.
+    ellipse(216, 760, 54, 18, (90, 50, 25), 90)
+    for tx, ty in [(176, 738), (202, 730), (230, 730), (254, 738)]:
+        ellipse(tx, ty, 13, 15, FUR_CREAM)
+    ellipse(216, 760, 26, 15, FUR_CREAM)
     for tx in (189, 216, 242):
-        line(tx, 722, tx, 742, 5, FUR_DARK)
+        line(tx, 724, tx, 744, 5, WOOD_DARK)
 
 
 def draw_cup():
@@ -382,25 +387,25 @@ def draw_cup():
     ellipse(788, 724, 140, 37, COFFEE_DARK)
     ellipse(788, 722, 133, 34, COFFEE)
     ellipse(736, 708, 62, 14, (140, 84, 44), 130)
-    # Paw-print latte art taking up most of the surface: a big
-    # milk-white pad and four clearly separated toes, flattened
-    # by the surface perspective but bold enough for a thumbnail.
-    ellipse(788, 745, 58, 15, LATTE)
-    ellipse(788, 744, 52, 13, MILK)
-    for dx, dy, rx, ry in [(-74, 716, 25, 11), (-27, 706, 26, 12),
-                           (27, 706, 26, 12), (74, 716, 25, 11)]:
-        ellipse(788 + dx, dy, rx, ry, LATTE)
-        ellipse(788 + dx, dy - 1, rx - 6, ry - 3, MILK)
+    # Paw-print latte art taking up most of the surface: one solid
+    # cream pad and four solid, round cream toes arcing over it,
+    # no outlines at all, so the whole print reads as a single
+    # paw stamped in milk on the dark coffee, even as a thumbnail.
+    ellipse(788, 744, 56, 16, MILK)
+    for dx, dy, rx, ry in [(-76, 718, 24, 14), (-28, 706, 25, 15),
+                           (28, 706, 25, 15), (76, 718, 24, 14)]:
+        ellipse(788 + dx, dy, rx, ry, MILK)
 
 
 def draw_pitcher_and_stream():
     # Milk stream first so the spout overlaps its start: a gently
     # arcing, tapering cone from the spout tip down to a landing
     # point just above the paw print's top edge.
-    bezier((842, 530), (838, 592), (816, 644), (792, 693), 16, (214, 226, 232), 150, width_end=9)
-    bezier((842, 530), (838, 592), (816, 644), (792, 693), 10, MILK, 255, width_end=6)
-    # One faint ripple at the landing point, clear of the toes.
-    ellipse_outline(792, 694, 19, 5, 4, LATTE, 130)
+    bezier((842, 530), (840, 594), (820, 650), (790, 699), 27, (214, 226, 232), 150, width_end=15)
+    bezier((842, 530), (840, 594), (820, 650), (790, 699), 19, MILK, 255, width_end=11)
+    # One ripple ring where the stream lands, right beside the
+    # topmost toes, so the paw print looks still in the making.
+    ellipse_outline(790, 700, 23, 6, 5, LATTE, 170)
     # Right sleeve reaching out toward the handle.
     line(548, 606, 628, 522, 78, CUP_BAND)
     line(584, 578, 634, 514, 80, SHIRT)
@@ -437,7 +442,10 @@ def draw_pitcher_and_stream():
     for tx, ty in [(618, 474), (610, 506), (618, 538)]:
         ellipse(tx, ty, 17, 15, FUR)
         ellipse(tx - 3, ty - 3, 11, 9, FUR_LIGHT)
-        line(tx + 8, ty - 10, tx + 12, ty + 8, 5, FUR_DARK)
+        line(tx + 9, ty - 12, tx + 13, ty + 10, 7, FUR_DARK)
+    # Deep seams between the gripping toes so each toe separates.
+    line(598, 490, 634, 492, 7, FUR_DARK)
+    line(596, 522, 634, 522, 7, FUR_DARK)
 
 
 def draw_counter_props():
