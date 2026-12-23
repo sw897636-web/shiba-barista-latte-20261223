@@ -219,14 +219,16 @@ def draw_background():
 
 
 def draw_tail():
-    # Curled Shiba tail peeking out on the left, tight and high.
-    arc(162, 598, 54, 64, -80, 255, 50, FUR_DARK)
-    arc(162, 598, 54, 64, -80, 255, 38, FUR)
-    arc(162, 598, 32, 40, -60, 240, 24, FUR_LIGHT)
-    # Cream underside filling the curl, with a spiral seam.
-    ellipse(164, 592, 29, 35, FUR_CREAM)
-    arc(164, 592, 29, 35, -70, 210, 7, FUR_DARK, 150)
-    ellipse(184, 546, 27, 22, FUR_CREAM)
+    # Small curled Shiba tail tucked at the left hip: a tight spiral
+    # ring with the cream tip curling into the middle, kept well
+    # clear of the sleeve so it reads as a tail, not a prop.
+    arc(208, 618, 38, 46, -70, 250, 34, FUR_DARK)
+    arc(208, 618, 38, 46, -70, 250, 24, FUR)
+    arc(210, 614, 20, 26, -50, 235, 15, FUR_LIGHT)
+    ellipse(212, 612, 13, 17, FUR_CREAM)
+    # Cream tip sweeping over the top of the curl.
+    bezier((244, 586), (228, 562), (194, 562), (184, 588), 17, FUR_CREAM)
+    bezier((244, 586), (228, 562), (194, 562), (184, 588), 7, FUR_LIGHT, 160)
 
 
 def draw_body():
@@ -285,32 +287,36 @@ def draw_head():
     # Brow spots, the classic Shiba markings.
     ellipse(322, 286, 42, 20, FUR_CREAM)
     ellipse(508, 280, 42, 20, FUR_CREAM)
-    # Determined brows slanting down toward the middle.
-    line(272, 306, 364, 330, 17, FUR_DARK)
-    line(556, 300, 462, 326, 17, FUR_DARK)
-    # Focused eyes, pupils locked down-right on the pour.
+    # Calm, level brows: concentration, not panic.
+    line(276, 312, 362, 328, 14, FUR_DARK)
+    line(552, 306, 466, 324, 14, FUR_DARK)
+    # Eyes with visible whites so the gaze reads clearly: both
+    # pupils are shifted down-right, locked on the cup below.
     for ex, ey in [(326, 356), (502, 350)]:
-        ellipse(ex, ey, 30, 34, INK)
-        ellipse(ex + 11, ey + 9, 15, 18, (74, 44, 28))
-        ellipse(ex + 13, ey - 8, 9, 11, (255, 255, 255))
-        ellipse(ex - 8, ey + 14, 5, 6, (255, 255, 255), 200)
-        arc(ex, ey - 4, 34, 36, 195, 345, 9, INK)
-    # Nose and a small, serious mouth with a tongue tip of effort.
+        ellipse(ex, ey, 31, 35, (255, 250, 240))
+        ellipse(ex + 10, ey + 9, 20, 24, (96, 54, 30))
+        ellipse(ex + 12, ey + 11, 12, 15, INK)
+        ellipse(ex + 17, ey + 2, 6, 8, (255, 255, 255))
+        ellipse(ex + 5, ey + 19, 4, 5, (255, 255, 255), 210)
+        arc(ex, ey - 3, 34, 37, 190, 350, 10, INK)
+    # Nose and a small closed mouth, just a tongue tip peeking out.
     ellipse(556, 442, 40, 29, INK)
     ellipse(542, 432, 15, 9, (120, 104, 96))
-    line(556, 470, 556, 492, 8, INK)
-    arc(532, 486, 26, 18, 15, 150, 8, INK)
-    arc(580, 486, 26, 18, 30, 165, 8, INK)
-    ellipse(540, 514, 16, 23, (240, 138, 150))
-    line(540, 496, 540, 530, 5, (205, 96, 112))
-    # Blush and one bead of concentration sweat.
-    ellipse(286, 448, 34, 18, (240, 150, 120), 120)
-    polygon([(648, 268), (626, 312), (670, 312)], (150, 205, 235))
-    ellipse(648, 314, 22, 20, (150, 205, 235))
-    ellipse(640, 306, 7, 9, (235, 248, 255))
+    line(556, 470, 556, 490, 8, INK)
+    arc(534, 484, 24, 16, 15, 150, 8, INK)
+    arc(578, 484, 24, 16, 30, 165, 8, INK)
+    ellipse(546, 503, 9, 11, (240, 138, 150))
+    # A soft blush only; no sweat, this pour is under control.
+    ellipse(286, 448, 34, 18, (240, 150, 120), 110)
 
 
 def draw_neckerchief():
+    # Shirt collar points peeking out either side of the scarf,
+    # above the apron bib, so the uniform layers read in order.
+    polygon([(288, 492), (356, 506), (322, 572), (278, 538)], SHIRT)
+    polygon([(542, 492), (474, 506), (508, 572), (552, 538)], SHIRT)
+    line(292, 500, 324, 562, 6, CUP_BAND, 180)
+    line(538, 500, 506, 562, 6, CUP_BAND, 180)
     polygon([(318, 500), (512, 500), (416, 612)], SCARF)
     polygon([(318, 500), (512, 500), (470, 556), (360, 556)], SCARF_DARK, 110)
     ellipse(416, 512, 30, 24, SCARF_DARK)
@@ -333,85 +339,105 @@ def draw_counter():
 
 
 def draw_left_arm():
-    # Sleeve down to a paw planted on the counter.
-    line(282, 596, 226, 716, 74, CUP_BAND)
-    line(282, 596, 226, 716, 74, (30, 88, 86), 90)
-    line(254, 646, 226, 704, 54, SHIRT)
-    ellipse(214, 748, 50, 31, FUR)
-    ellipse(214, 755, 42, 24, FUR_LIGHT)
-    ellipse(214, 760, 24, 13, FUR_CREAM)
-    for tx in (182, 210, 238):
-        line(tx, 740, tx, 764, 6, FUR_DARK)
+    # Sleeve down to a paw pressed flat on the counter top: wide
+    # and low, toes splayed along the front edge with dark seams
+    # and tiny cream toe tips, so it reads as a paw from above.
+    line(282, 596, 234, 700, 74, CUP_BAND)
+    line(282, 596, 234, 700, 74, (30, 88, 86), 90)
+    line(256, 642, 230, 716, 54, SHIRT)
+    # Cream foreleg running straight into the paw, then the paw
+    # itself flat on the counter with its pads facing the viewer:
+    # four toe pads in an arc over one big pad.
+    line(228, 700, 218, 738, 46, FUR_CREAM)
+    ellipse(216, 752, 58, 30, FUR_DARK)
+    ellipse(216, 748, 56, 29, FUR)
+    ellipse(210, 740, 42, 19, FUR_LIGHT)
+    for tx, ty in [(176, 736), (202, 728), (230, 728), (254, 736)]:
+        ellipse(tx, ty, 12, 14, FUR_CREAM)
+    ellipse(216, 760, 25, 14, FUR_CREAM)
+    for tx in (189, 216, 242):
+        line(tx, 722, tx, 742, 5, FUR_DARK)
 
 
 def draw_cup():
-    # Saucer.
-    ellipse(788, 892, 212, 40, (214, 196, 168))
-    ellipse(788, 884, 196, 36, CREAM)
-    ellipse(788, 884, 120, 22, (226, 210, 184))
+    # Saucer, a touch smaller than before so the dog stays the hero.
+    ellipse(788, 888, 190, 36, (214, 196, 168))
+    ellipse(788, 881, 176, 32, CREAM)
+    ellipse(788, 881, 108, 20, (226, 210, 184))
     # Handle behind the body of the cup.
-    arc(946, 792, 62, 66, -78, 82, 34, CUP)
-    arc(946, 792, 62, 66, -78, 82, 20, (238, 224, 198))
+    arc(932, 790, 56, 60, -78, 82, 31, CUP)
+    arc(932, 790, 56, 60, -78, 82, 18, (238, 224, 198))
     # Wide ceramic body.
-    polygon([(622, 716), (954, 716), (918, 878), (658, 878)], CUP)
-    ellipse(788, 878, 130, 26, CUP)
-    polygon([(622, 716), (700, 716), (682, 878), (658, 878)], (255, 250, 238))
-    polygon([(880, 716), (954, 716), (918, 878), (868, 878)], (232, 214, 186))
+    polygon([(638, 724), (938, 724), (906, 870), (670, 870)], CUP)
+    ellipse(788, 870, 118, 23, CUP)
+    polygon([(638, 724), (708, 724), (692, 870), (670, 870)], (255, 250, 238))
+    polygon([(872, 724), (938, 724), (906, 870), (858, 870)], (232, 214, 186))
     # Teal band and a small paw emblem on the cup.
-    polygon([(640, 792), (936, 792), (928, 838), (648, 838)], CUP_BAND)
-    ellipse(788, 824, 22, 13, CREAM)
-    for dx, dy in [(-32, -16), (-11, -20), (11, -20), (32, -16)]:
-        ellipse(788 + dx, 820 + dy, 10, 9, CREAM)
+    polygon([(654, 792), (922, 792), (915, 834), (661, 834)], CUP_BAND)
+    ellipse(788, 822, 20, 12, CREAM)
+    for dx, dy in [(-29, -14), (-10, -18), (10, -18), (29, -14)]:
+        ellipse(788 + dx, 818 + dy, 9, 8, CREAM)
     # Rim and coffee surface.
-    ellipse(788, 716, 170, 48, (255, 252, 244))
-    ellipse(788, 716, 156, 41, COFFEE_DARK)
-    ellipse(788, 714, 148, 38, COFFEE)
-    ellipse(730, 700, 74, 18, (140, 84, 44), 150)
-    # Paw-print latte art, flattened by the surface perspective.
-    # Toes stay separate so the print reads at thumbnail size.
-    ellipse(788, 738, 40, 13, LATTE)
-    ellipse(788, 736, 32, 10, (252, 236, 196))
-    for dx, dy, rx, ry in [(-56, -10, 16, 9), (-20, -20, 17, 10),
-                           (20, -20, 17, 10), (56, -10, 16, 9)]:
-        ellipse(788 + dx, 730 + dy, rx, ry, LATTE)
-        ellipse(788 + dx, 729 + dy, rx - 5, ry - 3, (252, 236, 196))
+    ellipse(788, 724, 153, 43, (255, 252, 244))
+    ellipse(788, 724, 140, 37, COFFEE_DARK)
+    ellipse(788, 722, 133, 34, COFFEE)
+    ellipse(736, 708, 62, 14, (140, 84, 44), 130)
+    # Paw-print latte art taking up most of the surface: a big
+    # milk-white pad and four clearly separated toes, flattened
+    # by the surface perspective but bold enough for a thumbnail.
+    ellipse(788, 745, 58, 15, LATTE)
+    ellipse(788, 744, 52, 13, MILK)
+    for dx, dy, rx, ry in [(-74, 716, 25, 11), (-27, 706, 26, 12),
+                           (27, 706, 26, 12), (74, 716, 25, 11)]:
+        ellipse(788 + dx, dy, rx, ry, LATTE)
+        ellipse(788 + dx, dy - 1, rx - 6, ry - 3, MILK)
 
 
 def draw_pitcher_and_stream():
-    # Milk stream first so the spout overlaps its start.
-    bezier((820, 486), (812, 560), (800, 630), (796, 692), 17, (214, 226, 232), 160, width_end=11)
-    bezier((820, 486), (812, 560), (800, 630), (796, 692), 11, MILK, 255, width_end=7)
-    # Ripple where the stream lands, just above the paw print.
-    ellipse_outline(796, 694, 28, 8, 5, LATTE, 220)
-    ellipse_outline(796, 694, 46, 12, 4, LATTE, 140)
-    # Right sleeve reaching out, paw gripping the handle.
-    line(548, 606, 640, 540, 78, CUP_BAND)
-    line(584, 580, 646, 534, 80, SHIRT)
-    # Pitcher handle.
-    bezier((676, 470), (612, 486), (606, 566), (676, 584), 24, STEEL_DARK)
-    bezier((676, 470), (612, 486), (606, 566), (676, 584), 13, STEEL)
-    # Tilted steel body.
-    polygon([(664, 452), (806, 424), (788, 584), (686, 602)], STEEL)
-    polygon([(664, 452), (716, 442), (712, 598), (686, 602)], STEEL_LIGHT)
-    polygon([(756, 432), (806, 424), (788, 584), (744, 590)], STEEL_DARK, 150)
-    ellipse(736, 594, 52, 14, STEEL_DARK)
-    # Spout pinched toward the cup.
-    polygon([(786, 424), (838, 462), (822, 492), (788, 470)], STEEL)
-    polygon([(786, 424), (838, 462), (812, 462), (788, 444)], STEEL_LIGHT)
-    # Opening with milk inside.
-    ellipse(736, 438, 74, 21, STEEL_DARK)
-    ellipse(736, 437, 64, 16, MILK)
-    ellipse(714, 433, 30, 8, (255, 255, 255))
-    # Measurement ticks and a shine streak.
+    # Milk stream first so the spout overlaps its start: a gently
+    # arcing, tapering cone from the spout tip down to a landing
+    # point just above the paw print's top edge.
+    bezier((842, 530), (838, 592), (816, 644), (792, 693), 16, (214, 226, 232), 150, width_end=9)
+    bezier((842, 530), (838, 592), (816, 644), (792, 693), 10, MILK, 255, width_end=6)
+    # One faint ripple at the landing point, clear of the toes.
+    ellipse_outline(792, 694, 19, 5, 4, LATTE, 130)
+    # Right sleeve reaching out toward the handle.
+    line(548, 606, 628, 522, 78, CUP_BAND)
+    line(584, 578, 634, 514, 80, SHIRT)
+    # Pitcher handle, bowed out on the left.
+    bezier((678, 454), (604, 462), (598, 536), (666, 552), 24, STEEL_DARK)
+    bezier((678, 454), (604, 462), (598, 536), (666, 552), 13, STEEL)
+    # Steel body tipped clockwise toward the cup: the spout side
+    # dips down, the handle side rides up, every edge on the slant.
+    polygon([(672, 428), (806, 478), (772, 600), (660, 560)], STEEL)
+    polygon([(672, 428), (724, 448), (706, 578), (660, 560)], STEEL_LIGHT)
+    polygon([(756, 460), (806, 478), (772, 600), (730, 588)], STEEL_DARK, 150)
+    ellipse(716, 582, 56, 14, STEEL_DARK)
+    # Spout pinched out and down, its tip meeting the stream.
+    polygon([(782, 460), (850, 506), (842, 540), (780, 502)], STEEL)
+    polygon([(782, 460), (850, 506), (812, 502), (784, 482)], STEEL_LIGHT)
+    # Opening with milk inside, drawn as a slanted ellipse so the
+    # rim plane follows the tilt of the body.
+    tilt = math.radians(20)
+    for ocx, ocy, orx, ory, ocol in [(739, 453, 78, 19, STEEL_DARK),
+                                     (742, 454, 66, 14, MILK)]:
+        polygon([(ocx + orx * math.cos(a) * math.cos(tilt)
+                  - ory * math.sin(a) * math.sin(tilt),
+                  ocy + orx * math.cos(a) * math.sin(tilt)
+                  + ory * math.sin(a) * math.cos(tilt))
+                 for a in [i * math.pi / 24 for i in range(48)]], ocol)
+    # Measurement ticks and a shine streak, both on the slant.
     for i in range(3):
-        line(716, 500 + i * 26, 742, 496 + i * 26, 5, STEEL_DARK, 170)
-    line(694, 478, 700, 566, 12, (255, 255, 255), 170)
-    # Paw wrapped over the handle.
-    ellipse(648, 536, 44, 38, FUR)
-    ellipse(640, 526, 34, 28, FUR_LIGHT)
-    for tx, ty in [(620, 508), (614, 538), (622, 566)]:
-        ellipse(tx, ty, 16, 14, FUR)
-        line(tx - 8, ty - 8, tx + 6, ty + 8, 5, FUR_DARK)
+        line(718, 502 + i * 25, 744, 511 + i * 25, 5, STEEL_DARK, 170)
+    line(692, 472, 682, 548, 12, (255, 255, 255), 170)
+    # Paw gripping the handle: palm behind the steel bar, three
+    # toes curling over the front of it with dark seams between.
+    ellipse(644, 508, 40, 42, FUR)
+    ellipse(636, 498, 30, 32, FUR_LIGHT)
+    for tx, ty in [(618, 474), (610, 506), (618, 538)]:
+        ellipse(tx, ty, 17, 15, FUR)
+        ellipse(tx - 3, ty - 3, 11, 9, FUR_LIGHT)
+        line(tx + 8, ty - 10, tx + 12, ty + 8, 5, FUR_DARK)
 
 
 def draw_counter_props():
@@ -434,9 +460,9 @@ def draw_counter_props():
         rad = math.radians(ang)
         line(bx - 14 * math.cos(rad), by - 14 * math.sin(rad),
              bx + 14 * math.cos(rad), by + 14 * math.sin(rad), 4, (52, 30, 16))
-    # Gentle steam curls clear of the milk stream.
-    bezier((668, 676), (646, 632), (686, 606), (664, 560), 9, (255, 250, 238), 110, width_end=6)
-    bezier((902, 672), (926, 628), (886, 600), (908, 556), 9, (255, 250, 238), 100, width_end=6)
+    # One faint steam curl on the far side of the cup, well clear
+    # of the milk stream so the pour stays the only white line.
+    bezier((664, 702), (646, 668), (678, 648), (662, 618), 8, (255, 250, 238), 65, width_end=5)
 
 
 def render():
